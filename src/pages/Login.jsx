@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import api from '../api/axios';
 import { loginBasicAuth } from '../api/auth';
-import { Navigate, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 
 function Login() {
   const [username,setUsername]=useState("");
@@ -10,12 +10,11 @@ function Login() {
   const login= async()=>{
     const authHeader ="Basic "+btoa(username+":"+password);
     try{
-      const response=await api.get("/admin",{
+    await api.get("/admin/",{
         headers:{Authorization:authHeader}
       })
-      console.log(response);
       loginBasicAuth(username,password);
-      navigate("/dashboard");
+      navigate("/admin/employee");
     }catch(error){
       alert("Invalid Credentials");
     }
